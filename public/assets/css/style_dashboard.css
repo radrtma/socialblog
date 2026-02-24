@@ -1,0 +1,186 @@
+:root {
+    --h: 0;
+    --primary: hsl(var(--h), 0%, 10%); /* Hitam Pekat */
+    --primary-light: hsl(var(--h), 0%, 94%); /* Abu-abu Muda */
+    --primary-dark: hsl(var(--h), 0%, 0%); /* Hitam Murni */
+
+    --bg: hsl(var(--h), 0%, 98%); /* Background */
+    --surface: #ffffff;
+    --text-main: hsl(var(--h), 0%, 10%); /* Teks Utama */
+    --text-muted: hsl(var(--h), 0%, 45%); /* Teks Redup */
+    --border: hsla(var(--h), 0%, 0%, 0.08); /* Garis */
+
+    --shadow-card: 0 4px 20px -5px rgba(0,0,0,0.05);
+    --shadow-card-hover: 0 20px 40px -15px rgba(0,0,0,0.12);
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.welcome-section {
+    margin-bottom: 60px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.04em;
+}
+
+.welcome-text {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+/* GRID LAYOUT */
+.blog-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 40px;
+}
+
+/* PREMIUM BLOG CARD */
+.blog-card {
+    background: var(--surface);
+    border-radius: 24px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--primary);
+}
+
+.blog-thumb-container {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.blog-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.blog-card:hover .blog-thumb {
+    transform: scale(1.1);
+}
+
+.blog-info {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.blog-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+.creator-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.creator {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.date {
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.read-btn {
+    margin-top: auto;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.blog-card:hover .read-btn {
+    background: var(--primary-dark);
+    box-shadow: 0 10px 20px -5px hsla(var(--h), 0%, 0%, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .dashboard-container { padding: 0 40px; }
+}
+
+@media (max-width: 1024px) {
+    .blog-container {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+    }
+    .welcome-title { font-size: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container { padding: 0 24px; margin: 24px auto; }
+    .welcome-section { margin-bottom: 40px; }
+    .welcome-title { font-size: 2rem; }
+    .welcome-text { font-size: 1.1rem; }
+    
+    .blog-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .blog-info { padding: 24px; }
+    .blog-info h3 { font-size: 1.25rem; }
+    .blog-thumb-container { height: 200px; }
+}
+
+@media (max-width: 480px) {
+    .dashboard-container { padding: 0 16px; }
+    .welcome-title { font-size: 1.75rem; }
+}
