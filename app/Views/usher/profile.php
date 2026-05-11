@@ -61,15 +61,7 @@
         font-size: 1.75rem;
         font-weight: 800;
         margin-bottom: 32px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-    .section-title::after {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: var(--border);
+        color: var(--text-main);
     }
     .blog-card {
         position: relative;
@@ -148,7 +140,7 @@
         <p class="profile-meta">Member sejak <?= esc(date('d M Y', strtotime($member['created_at']))) ?></p>
     </div>
 
-    <div class="posts-section">
+    <div class="posts-section" style="border-top: 1px solid var(--border); padding-top: 60px;">
         <h2 class="section-title">Semua Postingan</h2>
 
         <div class="blog-container">
@@ -159,7 +151,7 @@
                             <a href="<?= base_url('posts/view/' . $post['post_id']) ?>">
                                 <img src="<?= !empty($post['image_path']) ? base_url($post['image_path']) : base_url('assets/img/default-thumb.jpg') ?>" alt="Thumbnail" class="blog-thumb">
                             </a>
-                            
+
                             <?php if (session()->get('member_id') == $member['member_id']): ?>
                                 <a href="<?= base_url('posts/edit/' . $post['post_id']) ?>" class="btn-edit" title="Edit Postingan">
                                     <i class="fa-solid fa-pen-to-square"></i>
@@ -191,7 +183,7 @@
 function confirmDelete(event, url) {
     event.preventDefault();
     event.stopPropagation();
-    
+
     if (confirm('Apakah Anda yakin ingin menghapus postingan ini? Tindakan ini tidak dapat dibatalkan.')) {
         window.location.href = url;
     }

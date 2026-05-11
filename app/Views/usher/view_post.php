@@ -1,6 +1,16 @@
 <?= $this->extend('App\Views\usher\layout') ?>
 
 <?= $this->section('content') ?>
+<?php
+/**
+ * @var array $post
+ * @var array $comments
+ * @var int $likeCount
+ * @var int $commentCount
+ * @var bool $isLiked
+ */
+?>
+
 <link rel="stylesheet" href="<?= base_url('assets/css/style_dashboard.css') ?>">
 <style>
     .dashboard-container {
@@ -297,6 +307,24 @@
         text-align: center;
     }
 
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        transform: scale(1.05);
+        box-shadow: var(--shadow-soft);
+    }
+
     /* DISCUSSION ENHANCEMENTS */
     .author-badge {
         background: var(--primary);
@@ -424,20 +452,20 @@
 <div class="dashboard-container">
     <div class="post-hero">
         <span class="post-tag">Postingan</span>
-        <h1><?= esc($post['title']) ?></h1>
+        <h1><?= esc((string)$post['title']) ?></h1>
         
         <div class="post-author-box">
-            <div class="author-avatar"><?= strtoupper(substr($post['username'] ?? 'U', 0, 1)) ?></div>
+            <div class="author-avatar"><?= strtoupper(substr((string)($post['username'] ?? 'U'), 0, 1)) ?></div>
             <div class="author-meta">
-                <a href="<?= base_url('members/profile/' . $post['member_id']) ?>" class="author-name"><?= esc($post['username'] ?? 'Unknown User') ?></a>
-                <span class="post-date"><?= esc(date('d F Y', strtotime($post['created_at']))) ?></span>
+                <a href="<?= base_url('members/profile/' . $post['member_id']) ?>" class="author-name"><?= esc((string)($post['username'] ?? 'Unknown User')) ?></a>
+                <span class="post-date"><?= esc(date('d F Y', strtotime((string)$post['created_at']))) ?></span>
             </div>
         </div>
     </div>
 
     <?php if (!empty($post['image_path'])): ?>
         <div class="post-main-img">
-            <img src="<?= base_url($post['image_path']) ?>" alt="<?= esc($post['title']) ?>">
+            <img src="<?= base_url((string)$post['image_path']) ?>" alt="<?= esc((string)$post['title']) ?>">
         </div>
     <?php endif; ?>
 
@@ -468,17 +496,17 @@
                 <?php foreach ($comments as $comment): ?>
                     <div class="comment-item" id="comment-<?= $comment['comment_id'] ?>" style="flex-direction: column; gap: 0;">
                         <div style="display: flex; gap: 12px;">
-                            <div class="comment-avatar"><?= strtoupper(substr($comment['username'], 0, 1)) ?></div>
+                            <div class="comment-avatar"><?= strtoupper(substr((string)($comment['username'] ?? 'U'), 0, 1)) ?></div>
                             <div class="comment-content">
                                 <div class="comment-user">
                                     <div style="display: flex; align-items: center;">
-                                        <span><?= esc($comment['username']) ?></span>
+                                        <span><?= esc((string)($comment['username'] ?? 'User')) ?></span>
                                         <?php if ($comment['member_id'] == $post['member_id']): ?>
                                             <span class="author-badge">Author</span>
                                         <?php endif; ?>
                                     </div>
                                     <div class="comment-actions">
-                                        <span class="comment-date"><?= esc(date('d M Y', strtotime($comment['created_at']))) ?></span>
+                                        <span class="comment-date"><?= esc(date('d M Y', strtotime((string)$comment['created_at']))) ?></span>
                                         <?php 
                                             $isPostOwner = (session()->get('member_id') == $post['member_id']);
                                             $isCommentAuthor = (session()->get('member_id') == $comment['member_id']);
@@ -490,7 +518,7 @@
                                         <?php endif; ?>
                                     </div>
                                 </div>
-                                <div class="comment-text"><?= esc($comment['comment_text']) ?></div>
+                                <div class="comment-text"><?= esc((string)$comment['comment_text']) ?></div>
                                 
                                 <div class="comment-interact-bar">
                                     <button class="comment-interact-btn <?= $comment['isLiked'] ? 'liked' : '' ?>" onclick="toggleCommentLike(<?= $comment['comment_id'] ?>, this)">
@@ -509,10 +537,10 @@
                             <?php if (!empty($comment['replies'])): ?>
                                 <?php foreach ($comment['replies'] as $reply): ?>
                                     <div class="reply-item">
-                                        <div class="reply-avatar"><?= strtoupper(substr($reply['username'], 0, 1)) ?></div>
+                                        <div class="reply-avatar"><?= strtoupper(substr((string)($reply['username'] ?? 'U'), 0, 1)) ?></div>
                                         <div class="reply-content">
                                             <div class="reply-user">
-                                                <?= esc($reply['username']) ?>
+                                                <?= esc((string)($reply['username'] ?? 'User')) ?>
                                                 <?php if ($reply['member_id'] == $post['member_id']): ?>
                                                     <span class="author-badge" style="font-size: 0.6rem; padding: 1px 6px;">Author</span>
                                                 <?php endif; ?>
@@ -527,7 +555,7 @@
                                                     </button>
                                                 <?php endif; ?>
                                             </div>
-                                            <div class="reply-text"><?= esc($reply['reply_text']) ?></div>
+                                            <div class="reply-text"><?= esc((string)$reply['reply_text']) ?></div>
                                             <button class="comment-interact-btn" style="margin-top: 4px; font-size: 0.75rem;" onclick="toggleReplyFocus(<?= $comment['comment_id'] ?>)">
                                                 <i class="fa-regular fa-comment-dots"></i> Balas
                                             </button>
@@ -569,7 +597,7 @@
     </div>
 
     <div class="back-nav">
-        <a href="<?= base_url('dashboard') ?>" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; background: var(--primary-light); color: var(--primary-dark);">
+        <a href="<?= base_url('dashboard') ?>" class="btn-secondary">
             <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
         </a>
     </div>
@@ -661,7 +689,7 @@ document.getElementById('commentForm').addEventListener('submit', function(e) {
             
             // Check if current user is owner OR comment author to show delete button
             const currentMemberId = <?= session()->get('member_id') ?? 0 ?>;
-            const postOwnerId = <?= $post['member_id'] ?>;
+            const postOwnerId = <?= $post['member_id'] ?? 0 ?>;
             
             const isPostOwner = (currentMemberId == postOwnerId);
             const isCommentAuthor = true; // Since the user just posted it
@@ -879,7 +907,7 @@ function submitReply(event, commentId) {
             const replyList = document.getElementById(`replyList-${commentId}`);
             replyList.style.display = 'block';
             
-            const postOwnerId = <?= $post['member_id'] ?>;
+            const postOwnerId = <?= $post['member_id'] ?? 0 ?>;
             const currentMemberId = <?= session()->get('member_id') ?? 0 ?>;
             const authorBadge = (currentMemberId == postOwnerId) ? '<span class="author-badge" style="font-size: 0.6rem; padding: 1px 6px;">Author</span>' : '';
 
@@ -914,7 +942,7 @@ if (document.getElementById('toggleCommentsBtn')) {
         const btn = this;
         const icon = btn.querySelector('i');
         const text = btn.querySelector('span');
-        const postId = <?= $post['post_id'] ?>;
+        const postId = <?= $post['post_id'] ?? 0 ?>;
         const inputArea = document.getElementById('commentInputArea');
         const disabledMsg = document.getElementById('commentsDisabledMsg');
 
